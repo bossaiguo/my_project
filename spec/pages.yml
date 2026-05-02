@@ -1,0 +1,18 @@
+# spec/pages.yml — 页面清单
+#
+# 每个页面的 purpose 和 non_goals 是防漂移的锚点。
+# AI 改动前自动读此文件，发现 scope 冲突时主动提醒。
+# check-pages.sh 校验此文件与实际代码一致性。
+
+pages:
+  index:
+    route: /pages/index/index
+    purpose: "应用首页 — 展示核心入口和当前状态"
+    cta: "核心操作入口"
+    non_goals:
+      - "用户设置 → 独立页面"
+      - "数据统计 → 独立页面"
+    components: [AppButton.primary, AppButton.secondary, AppButton.danger, AppButton.ghost]
+    endpoints: []
+    states: [default]
+    status: active

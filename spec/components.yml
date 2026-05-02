@@ -1,0 +1,19 @@
+# spec/components.yml — 组件注册表
+#
+# 每个组件的唯一命名记录。AI 创建新组件前必须读此文件。
+# check-duplication.sh 扫描此文件检测近似重复（编辑距离 ≤ 2）。
+
+components:
+  AppButton:
+    layer: primitive
+    purpose: "触发用户操作"
+    variants: [primary, secondary, danger, ghost]
+    props:
+      - variant: "primary | secondary | danger | ghost"
+      - size: "sm | md | lg"
+      - disabled: boolean
+      - loading: boolean
+      - onClick: () => void
+    states: [default, hover, active, disabled, loading]
+    pages_used: [index]
+    tokens: button.*

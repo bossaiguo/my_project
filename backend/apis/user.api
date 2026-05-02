@@ -1,0 +1,62 @@
+info(
+  title: "user-api"
+  desc:  "用户服务 — 登录、注册、用户信息"
+  version: "1.0"
+  author: "dev"
+)
+
+// --- 共享类型 ---
+
+type BaseResp {
+  Code    int    `json:"code"`
+  Message string `json:"message"`
+}
+
+type UserInfo {
+  Id        int64  `json:"id"`
+  Username  string `json:"username"`
+  Email     string `json:"email,optional"`
+  Status    int    `json:"status"`
+  CreatedAt int64  `json:"created_at"`
+}
+
+// --- Request / Response ---
+
+type GetUserInfoReq {
+  Id int64 `json:"id"`
+}
+
+type GetUserInfoResp {
+  Code    int      `json:"code"`
+  Message string   `json:"message"`
+  Data    UserInfo `json:"data"`
+}
+
+type LoginReq {
+  Username string `json:"username"`
+  Password string `json:"password"`
+}
+
+type LoginData {
+  Token string `json:"token"`
+}
+
+type LoginResp {
+  Code    int       `json:"code"`
+  Message string    `json:"message"`
+  Data    LoginData `json:"data"`
+}
+
+// --- Routes ---
+
+@server(
+  prefix: /api/v1
+  group:  user
+)
+service user-api {
+  @handler GetUserInfo
+  get /user/info (GetUserInfoReq) returns (GetUserInfoResp)
+
+  @handler Login
+  post /user/login (LoginReq) returns (LoginResp)
+}

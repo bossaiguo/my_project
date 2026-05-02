@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build output
+frontend/dist/
+frontend/.taro-cache/
+backend/services/*/bin/
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor/
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Taro
+.rn_temp/
+
+# Misc
+*.tgz
+*.gz
+*.tar

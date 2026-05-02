@@ -1,0 +1,15 @@
+Name: user-api
+Host: 0.0.0.0
+Port: 8888
+
+Auth:
+  AccessSecret: "change-me-in-production"
+  AccessExpire: 86400
+
+Mysql:
+  DataSource: "root:password@tcp(127.0.0.1:3306)/mydb?charset=utf8mb4&parseTime=True&loc=Local"
+
+Log:
+  ServiceName: user-api
+  Mode: console
+  Level: info

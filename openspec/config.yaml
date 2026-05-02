@@ -1,0 +1,36 @@
+context: |
+  技术栈：Taro 4.x（React 18 + Vite，当前 weapp → 未来 RN）+ go-zero + MySQL
+  - 前端用 @tarojs/components（View/Text/Image），禁止 HTML 元素
+  - 后端 API 契约在 backend/apis/*.api 中定义（单一事实源）
+  - 前后端类型从 .api 自动生成：goctl → Go types，generate-types.sh → TS types
+  - 所有视觉值必须在 spec/tokens.json 中定义（三层 token）
+  - 平台 API 通过 src/platforms/ 适配器，页面不直接调 wx.*
+  - 页面清单在 spec/pages.yml，组件注册表在 spec/components.yml
+  - 每次提交前必须运行 scripts/lint.sh
+
+rules:
+  proposal:
+    - 必须列出受影响的页面（引用 spec/pages.yml 中的页面 ID）
+    - 必须评估 token 影响面（是否需要新增/修改/删除 token）
+    - 必须声明是否涉及 backend/apis/*.api 契约变更
+    - 如果是纯后端变更，必须说明 API 版本级别（patch/minor/major）
+  design:
+    - 新组件必须在 spec/components.yml 中注册（名称、props、variants、使用页面）
+    - token 变更必须更新 spec/tokens.json
+    - 涉及 API 变更时必须说明 .api 文件的 diff
+    - 如果新增页面，必须更新 spec/pages.yml（包含 purpose 和 non_goals）
+  tasks:
+    - 每个任务粒度不超过 2 小时
+    - 依赖顺序：token → component → page → api → 联调
+    - 后端任务必须包含 model 生成和 logic 测试
+    - 前端任务必须包含 Story 覆盖（至少 Default + Empty）
+
+custom_schemas:
+  - name: fullstack
+    description: 全栈变更（前后端都涉及）
+    extends: standard
+    artifacts:
+      token-impact:
+        generates: token-impact.md
+        instruction: 评估 token 影响面，列出新增/修改/删除的 token，判断版本级别
+        requires: [proposal]
